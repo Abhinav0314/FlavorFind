@@ -1,27 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Recipe Finder</title>
+    <title>FlavorFind - Discover Your Next Culinary Adventure</title>
+    <meta name="description"
+        content="FlavorFind helps you discover delicious recipes from around the world. Search by ingredients, cuisine, or mood.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Recipe Finder</h1>
-            <p>Find delicious recipes with simple ingredients.</p>
-        </header>
-        
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Enter an ingredient or dish name...">
-            <button id="searchBtn">Search</button>
-        </div>
 
-        <div id="results" class="results-grid"></div>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-fire-flame-curved"></i>
+                <span>FlavorFind</span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Discover Your Next
+                <span class="gradient-text">Culinary Adventure</span>
+                <i class="fas fa-sparkles sparkle-icon"></i>
+            </h1>
+            <p class="hero-subtitle">
+                Explore thousands of delicious recipes from around the world.
+                Find your perfect dish with just a few ingredients.
+            </p>
+
+            <!-- Search Box -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search for recipes, ingredients, or cuisines..."
+                        autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <span>Search</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Category Filters -->
+            <section class="categories-section">
+                <h2 class="section-title">
+                    <i class="fas fa-compass"></i>
+                    Explore Categories
+                </h2>
+                <div class="category-filters" id="categoryFilters">
+                    <button class="category-chip active" data-category="">
+                        <i class="fas fa-utensils"></i>
+                        <span>All Recipes</span>
+                    </button>
+                    <button class="category-chip" data-category="breakfast">
+                        <i class="fas fa-egg"></i>
+                        <span>Breakfast</span>
+                    </button>
+                    <button class="category-chip" data-category="lunch">
+                        <i class="fas fa-bowl-food"></i>
+                        <span>Lunch</span>
+                    </button>
+                    <button class="category-chip" data-category="dinner">
+                        <i class="fas fa-plate-wheat"></i>
+                        <span>Dinner</span>
+                    </button>
+                    <button class="category-chip" data-category="dessert">
+                        <i class="fas fa-cake-candles"></i>
+                        <span>Dessert</span>
+                    </button>
+                    <button class="category-chip" data-category="vegetarian">
+                        <i class="fas fa-leaf"></i>
+                        <span>Vegetarian</span>
+                    </button>
+                    <button class="category-chip" data-category="quick">
+                        <i class="fas fa-bolt"></i>
+                        <span>Quick & Easy</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="results-header" id="resultsHeader">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire-flame-curved"></i>
+                        <span id="resultsTitle">Trending Recipes</span>
+                    </h2>
+                    <span class="results-count" id="resultsCount"></span>
+                </div>
+
+                <!-- Loading Skeletons -->
+                <div id="skeletonLoader" class="results-grid">
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                    <div class="recipe-card skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="card-content">
+                            <div class="skeleton-text skeleton-title"></div>
+                            <div class="skeleton-text skeleton-subtitle"></div>
+                            <div class="skeleton-text skeleton-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actual Results -->
+                <div id="results" class="results-grid"></div>
+            </section>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+                <button id="loadMoreBtn" class="load-more-btn">
+                    <i class="fas fa-plus"></i>
+                    <span>Load More Recipes</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Recipe Modal -->
+    <div class="modal-overlay" id="recipeModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
     </div>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-fire-flame-curved"></i>
+                        <span>FlavorFind</span>
+                    </a>
+                    <p>Discover delicious recipes from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <p>Powered by <a href="https://spoonacular.com" target="_blank" rel="noopener">Spoonacular API</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlavorFind. Made with <i class="fas fa-heart"></i> by Abhinav</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
